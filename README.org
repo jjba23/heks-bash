@@ -3,7 +3,7 @@
 #+author: Josep Bigorra
 #+email: jjbigorra@gmail.com
 
-[[https://jointhefreeworld.org/ggg/dist/shell-bash.svg]] [[https://jointhefreeworld.org/ggg/dist/scheme-guile.svg]]  [[https://jointhefreeworld.org/ggg/dist/maak.svg]]  [[https://jointhefreeworld.org/ggg/dist/license-mit.svg]]  [[https://jointhefreeworld.org/ggg/dist/gnu-guix.svg]]
+[[./badges/shell-bash.svg]] [[./badges/scheme-guile.svg]] [[./badges/maak.svg]] [[./badges/license-mit.svg]] [[./badges/gnu-guix.svg]]
 
 #+attr_html: :width 160 :alt Heks BASH logo
 [[file:logo.svg]]
