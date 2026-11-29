@@ -7,6 +7,16 @@ It is history, not a plan: the guide says what the configuration does, this says
 when it started doing it.  The version it describes lives in =bash.scm= as
 =heks-bash-version= and reaches the generated file, =about= and the tag.
 
+* 2.2.8 - 2026-11-29
+
+No behaviour changed: the pinned collection moves to its v2.0.2 revision,
+which carries ~guile-dokgen~ 0.23.2 and the rest of the packages at the same
+commit, so the API reference is written by the current generator.
+
+** Changed
+
+- The pinned Guix channel is jointhefreeworld v2.0.2.
+
 * 2.2.7 - 2026-11-26
 
 No behaviour changed: the documentation generator the pinned collection carries
