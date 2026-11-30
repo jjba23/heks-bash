@@ -228,3 +228,9 @@ configuration moved from Bash into Scheme.
 
 - A =FUNDING.yml= for the sponsor button.
 - =ai= runs the ECA chat with the workspace set to the project root.
+* 2.2.11 (2026-11-30)
+
+** Changed
+
+- The release logic is one ritual, the same in every project: `maak release' writes the copies, the notes, the commit, the tag, the push and the release on the forge.
+
