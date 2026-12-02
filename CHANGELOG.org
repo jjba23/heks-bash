@@ -7,6 +7,12 @@ It is history, not a plan: the guide says what the configuration does, this says
 when it started doing it.  The version it describes lives in =bash.scm= as
 =heks-bash-version= and reaches the generated file, =about= and the tag.
 
+* 2.2.14 (2026-12-02)
+
+** Changed
+
+- The channel is pinned at jointhefreeworld 2.0.10, which carries guile-dokgen 0.23.8: a reference page asks for its manual's index once for the page rather than once per definition.
+
 * 2.2.13 (2026-12-02)
 
 ** Changed
