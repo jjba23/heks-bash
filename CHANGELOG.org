@@ -7,6 +7,12 @@ It is history, not a plan: the guide says what the configuration does, this says
 when it started doing it.  The version it describes lives in =bash.scm= as
 =heks-bash-version= and reaches the generated file, =about= and the tag.
 
+* 2.2.13 (2026-12-02)
+
+** Changed
+
+- Every asset ~dokgen~ writes is copied beside the chapter, so a published API reference no longer 404s on ~dokgen-index.json~ and ~dokgen-mermaid.js~.
+
 * 2.2.12 (2026-12-02)
 
 ** Changed
