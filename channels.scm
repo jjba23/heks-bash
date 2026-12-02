@@ -36,7 +36,7 @@
         (branch "trunk")
         ;; `guile-dokgen' lives here, so the documentation tasks and the Guile
         ;; tests are built against one pinned revision of the collection.
-        (commit "fa409e368aede631b84259496f4d2b1cd0c1c4c0")
+        (commit "bd5facf3bc6fbc3726ce3df6f599749236ae3f87")
         (introduction
          (make-channel-introduction
           "b0ac3f05075d7959860fc9e1db5871acddea3986"
