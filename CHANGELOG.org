@@ -7,6 +7,12 @@ It is history, not a plan: the guide says what the configuration does, this says
 when it started doing it.  The version it describes lives in =bash.scm= as
 =heks-bash-version= and reaches the generated file, =about= and the tag.
 
+* 2.2.12 (2026-12-02)
+
+** Changed
+
+- Builds against Guix master at ecbebf72 and the channel that carries jointhefreeworld 2.0.9; nothing else changed.
+
 * 2.2.11 (2026-11-30)
 
 ** Changed
