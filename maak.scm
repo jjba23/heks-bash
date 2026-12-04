@@ -63,6 +63,24 @@
   ;; `scandir' names the mermaid sources `maak diagrams' renders.
   #:use-module (ice-9 ftw))
 
+;; The pins `install-ble-sh' fetches live in the module that renders the
+;; configuration, and the task runner loads this file with `src' not on its load
+;; path.  The directory is added here rather than a `use-module' added above,
+;; because an import is resolved when this file is loaded and would be an error
+;; on the load path of every task, not only the one that needs a pin.
+(add-to-load-path "src")
+
+(define (ble-sh-pin name)
+  "Return the pinned ble.sh value NAME, read from (heks-bash bash).
+
+NAME is one of `ble-sh-version', `ble-sh-commit' and `ble-sh-repository': the
+three the installer fetches by, kept beside the configuration so a rendering and
+an install cannot pin different commits."
+  (let ((module (resolve-module '(heks-bash bash) #:ensure #f)))
+    (unless module
+      (error "install-ble-sh needs (heks-bash bash), which is under src"))
+    ((module-ref module name))))
+
 ;; ====== Maak constants ======
 
 ;; The URL for the CSS style-sheet used to style API documentation.
@@ -205,8 +223,9 @@ the pin away, and re-running this task puts it back."
     ;; `git clone --depth 1' takes a branch, not a commit, so the pin is one
     ;; fetch of one commit into an empty repository.
     (git (list "init" "--quiet") #:directory source)
-    (git (list "remote" "add" "origin" (ble-sh-repository)) #:directory source)
-    (git (list "fetch" "--depth" "1" "origin" (ble-sh-commit))
+    (git (list "remote" "add" "origin" (ble-sh-pin 'ble-sh-repository))
+         #:directory source)
+    (git (list "fetch" "--depth" "1" "origin" (ble-sh-pin 'ble-sh-commit))
          #:directory source
          #:verbose? #t)
     (git (list "checkout" "--quiet" "FETCH_HEAD") #:directory source)
@@ -218,8 +237,8 @@ the pin away, and re-running this task puts it back."
     (run (list "make" "-C" source "install" (~ "PREFIX=~a" prefix))
          #:verbose? #t)
     (display (~ "installed ble.sh ~a (~a) in ~a~%"
-                (ble-sh-version)
-                (ble-sh-commit)
+                (ble-sh-pin 'ble-sh-version)
+                (ble-sh-pin 'ble-sh-commit)
                 prefix))))
 
 ;; ====== Agent skills ======
