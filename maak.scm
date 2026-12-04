@@ -234,8 +234,12 @@ the pin away, and re-running this task puts it back."
     (git (list "submodule" "update" "--init" "--recursive" "--depth" "1")
          #:directory source
          #:verbose? #t)
-    (run (list "make" "-C" source "install" (~ "PREFIX=~a" prefix))
-         #:verbose? #t)
+    ;; `make' comes from the pinned manifest: a machine whose PATH has no make
+    ;; cannot build the pin, and the task says so by failing to find it rather
+    ;; than installing a line editor someone else built.
+    (time-machine-manifest-shell
+     (list "make" "-C" source "install" (~ "PREFIX=~a" prefix))
+     #:verbose? #t)
     (display (~ "installed ble.sh ~a (~a) in ~a~%"
                 (ble-sh-pin 'ble-sh-version)
                 (ble-sh-pin 'ble-sh-commit)

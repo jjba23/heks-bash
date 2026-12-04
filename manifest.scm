@@ -46,5 +46,9 @@
                           ;; in the jointhefreeworld channel `channels.scm'
                           ;; pins.
                           (specification->package "guile-dokgen")
-                          guile-ares-rs))
+                          guile-ares-rs
+                          ;; `install-ble-sh' builds ble.sh with the make the
+                          ;; pinned toolchain carries, not whichever one the
+                          ;; machine happens to have on PATH.
+                          (specification->package "make")))
 
