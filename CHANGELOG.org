@@ -7,6 +7,12 @@ It is history, not a plan: the guide says what the configuration does, this says
 when it started doing it.  The version it describes lives in =bash.scm= as
 =heks-bash-version= and reaches the generated file, =about= and the tag.
 
+* 2.2.15 (2026-12-04)
+
+** Changed
+
+- =install-ble-sh= builds its pinned commit with the make the pinned manifest carries, so a machine with no make on PATH installs ble.sh instead of failing on exit 127.
+
 * 2.2.14 (2026-12-02)
 
 ** Changed
