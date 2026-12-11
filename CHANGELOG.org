@@ -7,6 +7,12 @@ It is history, not a plan: the guide says what the configuration does, this says
 when it started doing it.  The version it describes lives in =bash.scm= as
 =heks-bash-version= and reaches the generated file, =about= and the tag.
 
+* 2.2.17 (2026-12-11)
+
+** Changed
+
+- Prompt expansion stays on, so a terminal prompt hook is run instead of printed: kitty no longer puts =$(_ksi_get_current_command > /dev/tty)= on screen before every command. The path and the branch are escaped instead, so a directory named =$(cmd)= is still shown and never run.
+
 * 2.2.16 (2026-12-07)
 
 ** Changed
@@ -134,7 +140,7 @@ described.
   =resources/diagrams/= and a ~maak diagrams~ task that renders them.
 - =bash.scm='s prose section now closes on a real =;;; Code:= marker instead of
   a commented-out one, and the Commentary names the two directions the module
-  has — parameters in, rendered chunks out — so the section a reader sees and
+  has ??? parameters in, rendered chunks out ??? so the section a reader sees and
   the section dokgen parses are the same one.
 
 * 2.2.1 - 2026-11-18

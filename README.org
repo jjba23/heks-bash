@@ -1,4 +1,4 @@
-#+title: Heks BASH 💲
+#+title: Heks BASH ????
 #+options: toc:nil
 #+author: Josep Bigorra
 #+email: jjbigorra@gmail.com
@@ -8,13 +8,13 @@
 #+attr_html: :width 160 :alt Heks BASH logo
 [[file:logo.svg]]
 
-- 📖 *API reference:* [[https://jointhefreeworld.org/api-docs/heks-bash/index.html][Heks BASH API reference]]
+- ???? *API reference:* [[https://jointhefreeworld.org/api-docs/heks-bash/index.html][Heks BASH API reference]]
 
 The all-mighty magical /Witch Bourne Again Shell declarative configuration/, supporting integration with many handy CLI tooling and handy aliases, customization, exports, and functions  using Lisp (Guile Scheme).
 
-Modern Shell Experience ✨ with:
+Modern Shell Experience ??? with:
   - *One prompt everywhere:* the same two-line prompt, palette and git segment as my other machines ([[https://codeberg.org/jjba23/cask-and-cons][cask-and-cons]] on macOS, [[https://codeberg.org/jjba23/wolk-jjba][wolk-jjba]] on the server), with a per-machine sigil, accent and badge so you can tell at a glance where you are.
-  - *Git at a glance:* branch, dirty/conflict counts, ahead/behind and stash count, from a single =git status --porcelain=v2 --branch= per prompt (≈4 ms, no plugins).
+  - *Git at a glance:* branch, dirty/conflict counts, ahead/behind and stash count, from a single =git status --porcelain=v2 --branch= per prompt (???4 ms, no plugins).
   - *Integrations:* Modular support for    *[[https://github.com/akinomyoga/ble.sh][ble.sh]]* (Bash Line   Editor), *[[https://github.com/junegunn/fzf][fzf]]* (Fuzzy Finder),    and *[[https://direnv.net/][direnv]]*.
   - *Intelligent Completion:* Case-insensitive, spelling correction    (=cdspell=, =dirspell=), and auto-cd.
   - *Dynamic funny and customizable greetings* (GNU, RMS, Emacs and Linux sayings, kept as Scheme data in =bash-greetings=) plus =about=, =hist-top= and =rc-time=.
@@ -26,7 +26,7 @@ Modern Shell Experience ✨ with:
 
 The project is written mostly in Lisp  and Bash (shell script).
 
-This is =heks-bash 2.2.16=.  What changed, and what breaks, is in
+This is =heks-bash 2.2.17=.  What changed, and what breaks, is in
 [[file:CHANGELOG.org][CHANGELOG.org]]; the notes format has a page of its own in
 [[file:docs/notes-format.org][docs/notes-format.org]], and
 [[file:VISION.md][VISION.md]] says where this is going next.
@@ -38,11 +38,11 @@ must be green.
 
 This config uses [[https://github.com/akinomyoga/ble.sh][ble.sh]] and to install it you should check out the ~maak.scm~ file, or their GitHub.
 
-If you like my work, please support me by [[https://bmc.link/jjbigorra][buying me a cup of coffee ☕]] so I can continue with a lot of motivation.
+If you like my work, please support me by [[https://bmc.link/jjbigorra][buying me a cup of coffee ???]] so I can continue with a lot of motivation.
 
 ---------------
 
-🐰 If you really want to go down the rabbit hole, then you  wanna use the Lisp code and programatically build the bashrc, then you need *GNU Guix and Guile* to compile the ~*.scm~ code to a Bash config. Optional Tools are:  =maak= , =fzf=, =direnv=, =fastfetch=, =nix=, =guix= =emacs=, =podman=.
+???? If you really want to go down the rabbit hole, then you  wanna use the Lisp code and programatically build the bashrc, then you need *GNU Guix and Guile* to compile the ~*.scm~ code to a Bash config. Optional Tools are:  =maak= , =fzf=, =direnv=, =fastfetch=, =nix=, =guix= =emacs=, =podman=.
 
 The project uses [[https://www.gnu.org/software/guile/manual/html_node/Parameters.html][Guile Parameters]] for configuration, allowing you to dynamically and lexically work with the config customization.
 
@@ -81,7 +81,7 @@ Create a script (e.g., =install-env.scm=) or run in your REPL:
 - =shell-lib-filename=: Name of the shared shell library that is spliced into the generated =.bashrc= (default =shell-lib.bash=).
 - =lesskey-filename=: Name of the checked-in rendering of the pager keymap, installed as =$XDG_CONFIG_HOME/lesskey= (default =lesskey=).
 
-** 🛠 Configuration Details
+** ???? Configuration Details
 
 *** Default Aliases
 
@@ -138,12 +138,12 @@ The prompt is rebuilt on every command by =__cc_prompt= from the shared
 library, and looks the same on every machine I run this config on:
 
 #+begin_src shell
-╭─ joe@framew0rk λ guix/linux …/Hacking/heks-bash [guix env]
-╰─ main ✚2 ↑1↓3 ⚑1 λ
+?????? joe@framew0rk ?? guix/linux ???/Hacking/heks-bash [guix env]
+?????? main ???2 ???1???3 ???1 ??
 #+end_src
 
-- *Line 1*: bold user@host, the machine badge (=λ guix/linux= here; =⌘ macos= on the Mac, =ω guix/server= on the server — sigil, badge and accent colour change per machine, the layout does not), the path trimmed to the last three components, and a badge for an active Guix shell, Nix shell or Python venv.
-- *Line 2*: the git segment — branch (or =@sha= when detached), =✚n= changed files, =✖n= conflicts, =✓= clean, =↑n=/=↓n= ahead/behind, =⚑n= stashes — then the sigil as the actual prompt.
+- *Line 1*: bold user@host, the machine badge (=?? guix/linux= here; =??? macos= on the Mac, =?? guix/server= on the server ??? sigil, badge and accent colour change per machine, the layout does not), the path trimmed to the last three components, and a badge for an active Guix shell, Nix shell or Python venv.
+- *Line 2*: the git segment ??? branch (or =@sha= when detached), =???n= changed files, =???n= conflicts, =???= clean, =???n=/=???n= ahead/behind, =???n= stashes ??? then the sigil as the actual prompt.
 - =CC_PLAIN=1= (or =NO_COLOR=, or =TERM=dumb=) renders exactly the same prompt without colour.
 - Prompt expansion stays on, so a terminal's own prompt hooks are run instead of printed (=kitty= drops a command substitution into =PS0=). The path and the branch are escaped before they reach the prompt, so a directory called =$(cmd)= is shown and never run.
 - A random greeting is printed once per interactive startup; =about= explains the rest.
@@ -243,8 +243,8 @@ and `-t` it needs no terminal at all).
 | =n todo <text>=         | append to the inbox in =todo.org=                                |
 | =n todos=               | every TODO, WIP and REVIEWING item in the tree                   |
 | =n today=               | birthdays within a week, habits due, open inbox items            |
-| =n bookmark [add] …=    | open a bookmark, or file a URL under a category                  |
-| =n contact [add] …=     | find a contact (copies the address), or add one                  |
+| =n bookmark [add] ???=    | open a bookmark, or file a URL under a category                  |
+| =n contact [add] ???=     | find a contact (copies the address), or add one                  |
 | =n birthdays [days]=    | coming birthdays, default 30 days                                |
 | =n index=               | regenerate every =index.org=, deepest first                      |
 | =n cd [topic]=          | move the shell into a topic folder                               |
