@@ -145,6 +145,7 @@ library, and looks the same on every machine I run this config on:
 - *Line 1*: bold user@host, the machine badge (=λ guix/linux= here; =⌘ macos= on the Mac, =ω guix/server= on the server — sigil, badge and accent colour change per machine, the layout does not), the path trimmed to the last three components, and a badge for an active Guix shell, Nix shell or Python venv.
 - *Line 2*: the git segment — branch (or =@sha= when detached), =✚n= changed files, =✖n= conflicts, =✓= clean, =↑n=/=↓n= ahead/behind, =⚑n= stashes — then the sigil as the actual prompt.
 - =CC_PLAIN=1= (or =NO_COLOR=, or =TERM=dumb=) renders exactly the same prompt without colour.
+- Prompt expansion stays on, so a terminal's own prompt hooks are run instead of printed (=kitty= drops a command substitution into =PS0=). The path and the branch are escaped before they reach the prompt, so a directory called =$(cmd)= is shown and never run.
 - A random greeting is printed once per interactive startup; =about= explains the rest.
 
 =git= is the only fork per prompt: the branch, upstream divergence and

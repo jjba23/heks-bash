@@ -128,6 +128,16 @@ __cc_palette () {
 }
 
 # ---- prompt pieces ----------------------------------------------------------
+# Prompt expansion stays on, so the terminal's own hooks keep working, and
+# everything heks-bash interpolates is escaped first: a directory called
+# `$(cmd)' reaches the prompt as text and runs nothing.  The result is left in
+# CC_ESC, so escaping a value costs no fork.
+__cc_esc () {
+    local s=${1//\\/\\\\}
+    s=${s//\$/\\\$}
+    CC_ESC=${s//\`/\\\`}
+}
+
 # $HOME becomes ~, then only the last CC_PATH_DEPTH components are kept.
 __cc_trim_path () {
     local p=${PWD/#$HOME/\~} depth=$CC_PATH_DEPTH
@@ -230,7 +240,9 @@ __cc_git_sync () {
             stash=$((stash + 1))
         done < "$gd/.git/logs/refs/stash"
     fi
-    CC_GIT_SEG=" ${CC_BRANCH_SEQ}${branch}${CC_RESET_SEQ}"
+    # Branch names are the other untrusted half of the prompt.
+    __cc_esc "$branch"
+    CC_GIT_SEG=" ${CC_BRANCH_SEQ}${CC_ESC}${CC_RESET_SEQ}"
     if ((conflicts))
     then
         CC_GIT_SEG+=" ${CC_BAD_SEQ}✖${conflicts}${CC_RESET_SEQ}"
@@ -252,6 +264,8 @@ __cc_git_sync () {
 __cc_prompt () {
     local cwd badge
     cwd=$(__cc_trim_path)
+    __cc_esc "$cwd"
+    cwd=$CC_ESC
     badge=$(__cc_env_badge)
     __cc_git_sync
     PS1="${CC_DIM_SEQ}╭─ ${CC_RESET_SEQ}${CC_BOLD_SEQ}\u${CC_RESET_SEQ}"
@@ -669,15 +683,16 @@ glog () {
 # Boot: colours, prompt hook, greeting. Called once at the end of the rc file.
 # -----------------------------------------------------------------------------
 # The last line of the rendered rc, and the only function in this file the
-# generated file calls by name.  It turns prompt expansion off (PS1 is fully
-# expanded here, and a directory called `$(cmd)' must not run anything),
-# stops C-s from freezing the terminal, builds the palette, installs
-# `__cc_prompt' as PROMPT_COMMAND exactly once - a reload must not stack it -
-# draws the first prompt and greets.
+# generated file calls by name.  It keeps prompt expansion on, because the
+# terminal's own hooks depend on it and heks-bash escapes what it interpolates
+# (a directory called `$(cmd)' must not run anything), stops C-s from freezing
+# the terminal, builds the palette, installs `__cc_prompt' as PROMPT_COMMAND
+# exactly once - a reload must not stack it - draws the first prompt and greets.
 cc_boot () {
-    # PS1 is already fully expanded here; leaving promptvars on would let a
-    # directory called "$(cmd)" run cmd every time the prompt is drawn.
-    shopt -u promptvars 2> /dev/null
+    # Off, bash prints a hook's `$(cmd)' as text instead of running it: kitty
+    # drops `$(_ksi_get_current_command)' into PS0 and it showed up before
+    # every command.  __cc_esc is what keeps the prompt itself inert.
+    shopt -s promptvars 2> /dev/null
     # No XOFF/XON: C-s is forward-search in readline and in the pager, not a
     # frozen terminal. Set per TTY, and only when there is one.
     [[ -t 0 ]] && stty -ixon 2> /dev/null

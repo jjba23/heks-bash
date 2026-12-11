@@ -371,6 +371,38 @@ only the exit status and markers in the output are worth asserting there."
                (and (zero? exit)
                     (string-contains stdout "MARK-heks-bash"))))
 
+(test-assert "a terminal's prompt hook is run, not printed"
+             ;; kitty's shell integration drops `$(_ksi_get_current_command)'
+             ;; into PS0.  With prompt expansion off, bash printed that text
+             ;; before every command instead of running it.
+             (let* ((home (prepare-home))
+                    (case (run-shell-case
+                           home
+                           (string-append
+                            ". \"$HOME/.bashrc\"\n"
+                            "PS0='$(printf PS0-RAN)'\n"
+                            "printf 'HOOK=%s\\n' \"${PS0@P}\"\n")))
+                    (stdout (second case)))
+               (delete-tree home)
+               (string-contains stdout "HOOK=PS0-RAN")))
+
+(test-assert "a directory name is shown, not run"
+             (let* ((home (prepare-home))
+                    (case (run-shell-case
+                           home
+                           (string-append
+                            "d='$(touch PWNED)'\n"
+                            "mkdir -p \"$HOME/$d\" && cd \"$HOME/$d\" || exit 1\n"
+                            ". \"$HOME/.bashrc\"\n"
+                            "__cc_prompt\n"
+                            "printf 'PROMPT=%s\\n' \"${PS1@P}\"\n"
+                            "[[ -e PWNED ]] && echo PWNED-RAN\n"
+                            "exit 0\n")))
+                    (stdout (second case)))
+               (delete-tree home)
+               (and (string-contains stdout "~/$(touch PWNED)")
+                    (not (string-contains stdout "PWNED-RAN")))))
+
 (test-end "shell")
 
 ;;; ====== Startup cost =====================================================
