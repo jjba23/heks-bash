@@ -223,6 +223,13 @@ only the exit status and markers in the output are worth asserting there."
 (test-assert "machine identity reaches the file"
              (rendered-contains? "CC_FLAVOR=\"heks-bash\""))
 
+;; The prompt's sigil is one character and it is the language this desktop is
+;; written in.  It was `??' here - the two question marks an ASCII-only editor
+;; leaves behind a character it cannot encode - and every machine that rendered
+;; this file wore them in its prompt and its greeting.
+(test-assert "the prompt sigil is the lambda, not a pair of question marks"
+             (rendered-contains? "CC_SIGIL=\"λ\""))
+
 (test-assert "the version reaches the file"
              (rendered-contains? (format #f "CC_VERSION=\"~a\""
                                          (bash:heks-bash-version))))

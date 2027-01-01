@@ -129,7 +129,7 @@
   ;; The one version string.  It reaches the rendered header, CC_VERSION (so
   ;; `about' prints it), the README and the release notes; a release bumps it
   ;; here first and everywhere else follows.
-  (make-parameter "2.2.17"))
+  (make-parameter "2.2.18"))
 
 (define heks-bash-clone-dir
   ;; Where this repository is cloned, for aliases that run its tasks.
@@ -182,7 +182,7 @@
 (define bash-identity
   (make-parameter '(("CC_FLAVOR" . "heks-bash")
                     ("CC_HOST_KIND" . "guix/linux")
-                    ("CC_SIGIL" . "??")
+                    ("CC_SIGIL" . "λ")
                     ("CC_ACCENT" . "99")
                     ("CC_RC_FILE" . "$HOME/.bashrc"))))
 
